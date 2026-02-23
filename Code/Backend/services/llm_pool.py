@@ -1,11 +1,22 @@
-from typing import Dict, Any, Optional
+"""Service for managing a pool of LangChain LLM instances.
+
+This module provides a singleton service to instantiate and cache LLM connections
+across different providers (OpenRouter, NVIDIA, Ollama, vLLM).
+"""
+
+from typing import Any, Optional
 from langchain_openai import ChatOpenAI
 from models import LLMConfig
 import os
 
 class LLMPoolService:
+    """Manages the creation and caching of LLM model instances.
+
+    This service ensures that connections to LLM providers are reused when
+    configurations (model, provider, temperature) match.
+    """
     def __init__(self):
-        self._models: Dict[str, ChatOpenAI] = {}
+        self._models: dict[str, ChatOpenAI] = {}
         self.default_api_key = os.getenv("OPENROUTER_API_KEY")
         self.default_base_url = "https://openrouter.ai/api/v1"
 

@@ -1,12 +1,23 @@
+"""Persistence Service for Database Operations.
+
+This module provides the PersistenceService class which handles CRUD operations
+for discussions and personas using SQLAlchemy.
+"""
+
 from sqlalchemy.orm import Session
 from sqlalchemy import desc
 import json
 from datetime import datetime
-from typing import List, Optional
+from typing import Optional, Any
 import models as schemas
 import models_db as db_models
 
 class PersistenceService:
+    """Handles database persistence for the Arena application.
+
+    Attributes:
+        db (Session): SQLAlchemy database session.
+    """
     def __init__(self, db: Session):
         self.db = db
 
@@ -122,7 +133,7 @@ class PersistenceService:
             self.db.delete(db_disc)
             self.db.commit()
 
-    def list_discussions(self) -> List[dict]:
+    def list_discussions(self) -> list[dict]:
         discs = self.db.query(db_models.DiscussionArchive).order_by(desc(db_models.DiscussionArchive.updated_at)).all()
         return [
             {
@@ -134,7 +145,7 @@ class PersistenceService:
             } for d in discs
         ]
 
-    def list_persona_templates(self) -> List[schemas.Persona]:
+    def list_persona_templates(self) -> list[schemas.Persona]:
         db_personas = self.db.query(db_models.PersonaRecord).filter(db_models.PersonaRecord.is_template == True).all()
         return [self._db_to_persona(p) for p in db_personas]
 

@@ -1,8 +1,6 @@
-"""Thread-safe, TTL-based in-memory cache for Discussion objects."""
-
 import threading
 import time
-from typing import Dict, Generic, Optional, TypeVar
+from typing import Generic, Optional, TypeVar
 
 V = TypeVar("V")
 
@@ -16,7 +14,7 @@ class TTLCache(Generic[V]):
     """
 
     def __init__(self, max_size: int = 50, ttl_seconds: int = 3600) -> None:
-        self._store: Dict[str, tuple[float, V]] = {}
+        self._store: dict[str, tuple[float, V]] = {}
         self._lock = threading.Lock()
         self._max_size = max_size
         self._ttl = ttl_seconds

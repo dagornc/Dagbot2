@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field, EmailStr
-from typing import List, Optional, Dict, Any
+from typing import Optional, Any, List, Dict
 from datetime import datetime
 
 class UserBase(BaseModel):
@@ -42,8 +42,8 @@ class Discussion(BaseModel):
     id: str
     title: str
     primer: str
-    personas: List[Persona]
-    messages: List[ChatMessage] = []
+    personas: list[Persona]
+    messages: list[ChatMessage] = []
     orchestration_mode: str = "DIRECTED"
     language: str = "fr"
     created_at: datetime = Field(default_factory=datetime.now)
@@ -57,7 +57,7 @@ class StartDiscussionRequest(BaseModel):
     """POST /discussions/start"""
     title: str = "Sans titre"
     primer: str = ""
-    personas: List[Dict[str, Any]] = Field(default_factory=list)
+    personas: list[dict[str, Any]] = Field(default_factory=list)
     orchestration_mode: str = "DIRECTED"
     language: str = "fr"
 

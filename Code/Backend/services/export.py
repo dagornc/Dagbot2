@@ -1,8 +1,15 @@
-from typing import List, Optional
+"""Export Service for Discussion Data.
+
+This module provides the ExportService class which handles the formatting of
+discussions into Markdown and HTML formats.
+"""
+
+from typing import Optional
 from datetime import datetime
 import models as schemas
 
 class ExportService:
+    """Provides static methods to export discussions in various formats."""
     @staticmethod
     def to_markdown(discussion: schemas.Discussion, summary: Optional[str] = None) -> str:
         md = []

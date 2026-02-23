@@ -40,3 +40,7 @@ Thumbs.db
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# Sphinx documentation build output
+Doc/sphinx/_build/
+

@@ -1,3 +1,9 @@
+"""Main entry point for the DagBot2 Arena Backend.
+
+This module sets up the FastAPI application, mounts static routes, and defines
+all API endpoints for discussions, personas, templates, and model discovery.
+"""
+
 import json
 import os
 import uuid
@@ -6,7 +12,7 @@ import time
 import logging
 import httpx
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Any, Optional
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
@@ -67,7 +73,7 @@ PREFIX = config["backend"]["api_prefix"]
 active_discussions: TTLCache[Discussion] = TTLCache(max_size=50, ttl_seconds=3600)
 
 # Cache for OpenRouter models
-MODELS_CACHE: Dict[str, Any] = {"data": [], "last_updated": 0.0}
+MODELS_CACHE: dict[str, Any] = {"data": [], "last_updated": 0.0}
 CACHE_TTL = 3600  # 1 hour
 
 app = FastAPI(
@@ -155,7 +161,7 @@ def _resolve_next_persona(discussion: Discussion, requested_id: Optional[str]) -
 
 
 @app.get("/")
-async def root() -> Dict[str, str]:
+async def root() -> dict[str, str]:
     return {"message": "Welcome to DagBot2 API", "status": "running"}
 
 
@@ -189,7 +195,7 @@ async def start_discussion(body: StartDiscussionRequest) -> Discussion:
 
 
 @app.get(PREFIX + "/discussions")
-async def list_discussions() -> List[Dict[str, Any]]:
+async def list_discussions() -> list[dict[str, Any]]:
     with SessionLocal() as db:
         return PersistenceService(db).list_discussions()
 
@@ -363,7 +369,7 @@ TEMPLATES_PATH = BASE_DIR / "Config" / "debate_templates.json"
 
 
 @app.get(PREFIX + "/debate-templates")
-async def get_debate_templates() -> List[Dict[str, Any]]:
+async def get_debate_templates() -> list[dict[str, Any]]:
     """Return pre-built debate templates."""
     if not TEMPLATES_PATH.exists():
         return []
@@ -375,7 +381,7 @@ async def get_debate_templates() -> List[Dict[str, Any]]:
 
 
 @app.get(PREFIX + "/personas/templates")
-async def get_persona_templates() -> List[Dict[str, Any]]:
+async def get_persona_templates() -> list[dict[str, Any]]:
     with open(PERSONAS_PATH, "r") as f:
         templates = json.load(f)
     with SessionLocal() as db:
@@ -422,7 +428,7 @@ async def upload_persona_avatar(file: UploadFile = File(...)):
 
 
 @app.get(PREFIX + "/models")
-async def get_models() -> List[Dict[str, Any]]:
+async def get_models() -> list[dict[str, Any]]:
     """Fetch models from OpenRouter (cached for 1h) and append NVIDIA models."""
     current_time = time.time()
     if MODELS_CACHE["data"] and (current_time - MODELS_CACHE["last_updated"] < CACHE_TTL):

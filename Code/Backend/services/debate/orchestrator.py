@@ -1,4 +1,10 @@
-from typing import List, Optional, AsyncGenerator
+"""Arena Orchestrator Service.
+
+This module provides the ArenaOrchestrator class which manages the flow of
+the debate, handling both regular participant turns and moderator interventions.
+"""
+
+from typing import Optional, AsyncGenerator
 import uuid
 from datetime import datetime
 from models import Discussion, Persona, ChatMessage, LLMConfig
@@ -7,6 +13,11 @@ from services.debate.strategies import get_strategy
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 
 class ArenaOrchestrator:
+    """Orchestrates the debate by managing turns and applying strategies.
+
+    Attributes:
+        discussion (Discussion): The discussion context being orchestrated.
+    """
     def __init__(self, discussion: Discussion):
         self.discussion = discussion
 
