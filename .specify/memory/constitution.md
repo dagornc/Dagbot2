@@ -1,50 +1,68 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 -> 1.1.0
+- List of modified principles:
+    - IV. Lean & SRP Architecture -> Updated to include Apple Design 2026 Layout Principles
+- Added sections: Apple Design 2026 (Liquid Glass) Material System
+- Templates requiring updates:
+    - .specify/templates/tasks-template.md (✅ updated)
+- Follow-up TODOs: Ensure DESIGN.md is referenced in all UI-related tasks.
+-->
+
+# DagBot2 Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Artifact-First Protocol (Source of Truth)
+The project follows an Artifact-First approach to guarantee traceability and trust.
+- **Planification**: Create `artifacts/plan_[task_name].md` before complex work.
+- **Proof of Work**: Proactive evidence (logs, screenshots, output files) is mandatory.
+- **Documentation**: Code must be self-documented; no vague "TODOs".
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Mandatory MCP & Context7 Usage
+Usage of the `context7` MCP server is mandatory before any technical implementation involving external libraries.
+- **Research**: Query `context7` for up-to-date documentation.
+- **Validation**: Signatures must be verified via MCP, never guessed.
+- **Flow**: Intention -> MCP Call (context7) -> Plan Correction -> Code -> Test.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Strict Python Quality & TDD (PEP 8/484)
+Maintain high software engineering standards.
+- **Style**: PEP 8 (Black), PEP 20 (Zen), PEP 257 (Google Docstrings).
+- **Typage Check**: PEP 484 strict typing; `Any` is forbidden (use `TypeVar`, `Generic`, `Protocol`).
+- **Tests**: TDD is mandatory using `pytest`. Each module must have `tests/test_[module].py`.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Lean & SRP Architecture
+Apply Lean principles to architectural decisions.
+- **Minimize Waste**: No dead code or unnecessary boilerplate.
+- **SRP**: Functions < 20 lines; single responsibility.
+- **YAGNI**: No premature abstractions.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Security, Confinement & Self-Healing
+Ensure a robust and secure execution environment.
+- **Scope**: Access restricted to Workspace; no access to global or sensitive directories (e.g., `~/.ssh`).
+- **Secrets**: No hardcoded API keys; use `.env`.
+- **Resilience**: Autonomous error analysis and correction (up to 10 attempts).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technical Stack
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **Backend**: Python ≥ 3.9, LangChain, LangGraph, CrewAI.
+- **Frontend**: React, Tailwind CSS, Shadcn/UI, Radix, Pydantic, React Flow.
+- **Tools**: Open Source only; Docker and `.venv` mandatory.
+- **LLM**: Default provider OpenRouter (Gemini 2.0 Flash).
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## UI/UX Design System
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- **Stitch MCP**: Use for full UX/UI elaboration and continuous improvement.
+- **Aesthetics**: **Apple Design 2026 (Liquid Glass)** theme. Mandates Electric Blue (#007BFF) and Bronze Gold (#D4AF37) palette.
+- **Geometry**: Pill-shaped components and generously rounded corners (3xl+).
+- **Materials**: Translucent glass layers with heavy backdrop-blur and refractive shadows.
+- **Features**: Dark/Light mode and Multilingual support mandatory.
+- **Media**: Use high-quality images from Pexels via tool.
+- **Source of Truth**: `DESIGN.md` must be followed for all UI generation.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+The Constitution is the supreme guide for all engineering activities.
+- **Organization**: Mandatory 11-directory structure (`Cmd/`, `Code/`, `Config/`, `Doc/`, `Log/`, `Test/`).
+- **Compliance**: All code edits and plan generations must align with these principles.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2026-02-16 | **Last Amended**: 2026-02-16

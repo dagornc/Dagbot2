@@ -17,13 +17,13 @@ description: "Task list template for feature implementation"
 - **[P]**: Can run in parallel (different files, no dependencies)
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
+- **Design Check**: Every UI task MUST reference `DESIGN.md` for Apple Design 2026 compliance.
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Project Root**: `Cmd/`, `Code/`, `Config/`, `Doc/`, `Log/`, `Test/`
+- **Source Paths**: `Code/Backend/src/`, `Code/Frontend/src/`
+- **Path shown below**: Assume single backend structure under `Code/Backend/src/`
 
 <!-- 
   ============================================================================

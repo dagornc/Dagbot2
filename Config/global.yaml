@@ -1,0 +1,37 @@
+project:
+  name: "DagBot2"
+  version: "1.0.0"
+  description: "Modern FastAPI + React/Shadcn Application"
+
+backend:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  api_prefix: "/api/v1"
+  log_level: "info"
+  model:
+    provider: "OPENROUTER"
+    default_model: "google/gemini-2.0-flash-001"
+    api_key_env: "OPENROUTER_API_KEY"
+
+frontend:
+  port: 5173
+  base_url: "http://localhost:5173"
+  api_base_url: "http://localhost:8000/api/v1"
+
+i18n:
+  default_locale: "fr"
+  fallback_locale: "en"
+  supported_locales: ["fr", "en"]
+
+theme:
+  default_mode: "dark"
+
+debate:
+  max_personas: 6
+  min_personas: 2
+  default_temperature: 0.7
+  default_max_tokens: 1000
+  default_orchestration_mode: "DIRECTED"
+  orchestrator_enabled: true
+  human_intervention_enabled: true

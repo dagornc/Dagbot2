@@ -1,0 +1,70 @@
+[
+    {
+        "id": "tpl-ethics-ai",
+        "title": "Éthique de l'IA",
+        "primer": "L'intelligence artificielle devrait-elle avoir des droits ? Quelles sont les limites éthiques que nous devons imposer au développement de l'IA ?",
+        "persona_ids": [
+            "einstein",
+            "skeptic",
+            "architect"
+        ],
+        "icon": "🤖",
+        "category": "technologie"
+    },
+    {
+        "id": "tpl-climate",
+        "title": "Changement Climatique",
+        "primer": "Quelles sont les solutions les plus efficaces contre le changement climatique ? La technologie peut-elle nous sauver ou devons-nous changer radicalement notre mode de vie ?",
+        "persona_ids": [
+            "skeptic",
+            "architect"
+        ],
+        "icon": "🌍",
+        "category": "société"
+    },
+    {
+        "id": "tpl-education",
+        "title": "L'Avenir de l'Éducation",
+        "primer": "Comment l'IA et les nouvelles technologies devraient-elles transformer l'éducation ? L'université traditionnelle est-elle encore pertinente ?",
+        "persona_ids": [
+            "einstein",
+            "architect"
+        ],
+        "icon": "🎓",
+        "category": "société"
+    },
+    {
+        "id": "tpl-consciousness",
+        "title": "Nature de la Conscience",
+        "primer": "Qu'est-ce que la conscience ? Une machine pourrait-elle jamais être consciente au même titre qu'un être humain ?",
+        "persona_ids": [
+            "einstein",
+            "skeptic"
+        ],
+        "icon": "🧠",
+        "category": "philosophie"
+    },
+    {
+        "id": "tpl-open-source",
+        "title": "Open Source vs Propriétaire",
+        "primer": "Le logiciel open source est-il toujours supérieur au logiciel propriétaire ? Quels sont les vrais avantages et inconvénients de chaque approche ?",
+        "persona_ids": [
+            "skeptic",
+            "architect"
+        ],
+        "icon": "💻",
+        "category": "technologie"
+    },
+    {
+        "id": "tpl-democracy",
+        "title": "Démocratie à l'Ère Numérique",
+        "primer": "Les réseaux sociaux renforcent-ils ou menacent-ils la démocratie ? Comment adapter nos institutions aux défis du numérique ?",
+        "persona_ids": [
+            "einstein",
+            "skeptic",
+            "architect"
+        ],
+        "icon": "🗳️",
+        "category": "politique"
+    }
+]

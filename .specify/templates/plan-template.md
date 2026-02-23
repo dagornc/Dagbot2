@@ -56,39 +56,15 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+# Source architecture (11-directory structure)
+Cmd/          # Scripts .sh standalone
+Code/         # Application source code
+├── Backend/  # Server-side code
+└── Frontend/ # User interface code
+Config/       # Centralized YAML configuration
+Doc/          # Sphinx/pdoc documentation
+Log/          # Runtime log files
+Test/         # Automated tests (Unit, Integration, Contract)
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real
