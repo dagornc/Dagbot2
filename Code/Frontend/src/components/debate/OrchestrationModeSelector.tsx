@@ -29,7 +29,7 @@ export const OrchestrationModeSelector: React.FC<OrchestrationModeSelectorProps>
         <div className="space-y-6">
             {/* ── Mode Selection ────────────────────────────── */}
             <div className="space-y-3">
-                <label className="text-[10px] font-bold uppercase tracking-widest opacity-60 px-2">
+                <label className="text-xs font-bold uppercase tracking-widest opacity-60 px-2">
                     {t('orchestration_mode_label')}
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">

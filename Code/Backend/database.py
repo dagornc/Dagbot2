@@ -12,7 +12,7 @@ from pathlib import Path
 
 # Database path
 BASE_DIR = Path(__file__).parent.parent.parent
-DB_URL = f"sqlite:///{BASE_DIR}/dagbot2.db"
+DB_URL = f"sqlite:///{BASE_DIR}/Config/dagbot2.db"
 
 engine = create_engine(
     DB_URL, connect_args={"check_same_thread": False}

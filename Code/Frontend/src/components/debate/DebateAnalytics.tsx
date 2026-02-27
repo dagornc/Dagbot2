@@ -81,15 +81,15 @@ export const DebateAnalytics: React.FC<DebateAnalyticsProps> = ({ messages, pers
             <div className="grid grid-cols-3 gap-3">
                 <div className="flex flex-col items-center justify-center rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-3 text-center transition-colors">
                     <div className="text-2xl font-extrabold text-primary">{stats.totalTurns}</div>
-                    <div className="text-[10px] uppercase tracking-widest font-bold opacity-60 mt-1">{t('analytics_turns')}</div>
+                    <div className="text-xs uppercase tracking-widest font-bold opacity-60 mt-1">{t('analytics_turns')}</div>
                 </div>
                 <div className="flex flex-col items-center justify-center rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-3 text-center transition-colors">
                     <div className="text-2xl font-extrabold text-primary">{stats.totalWords.toLocaleString()}</div>
-                    <div className="text-[10px] uppercase tracking-widest font-bold opacity-60 mt-1">{t('analytics_tokens')}</div>
+                    <div className="text-xs uppercase tracking-widest font-bold opacity-60 mt-1">{t('analytics_tokens')}</div>
                 </div>
                 <div className="flex flex-col items-center justify-center rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-3 text-center transition-colors">
                     <div className="text-2xl font-extrabold text-primary">{stats.duration}</div>
-                    <div className="text-[10px] uppercase tracking-widest font-bold opacity-60 mt-1">{t('analytics_duration')}</div>
+                    <div className="text-xs uppercase tracking-widest font-bold opacity-60 mt-1">{t('analytics_duration')}</div>
                 </div>
             </div>
 
@@ -107,7 +107,7 @@ export const DebateAnalytics: React.FC<DebateAnalyticsProps> = ({ messages, pers
                                     }}
                                 />
                             </div>
-                            <span className="text-[10px] font-mono opacity-50 w-16 text-right">
+                            <span className="text-xs font-mono opacity-50 w-16 text-right">
                                 {p.turns} / {p.words}w
                             </span>
                         </div>

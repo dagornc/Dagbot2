@@ -187,7 +187,7 @@ export const HistorySidebar: React.FC<HistorySidebarProps> = ({ onSelect, onDele
                                                         {item.title}
                                                     </div>
                                                     <div className="flex items-center gap-2">
-                                                        <span className="text-[10px] uppercase font-bold tracking-wider opacity-40">
+                                                        <span className="text-xs uppercase font-bold tracking-wider opacity-40">
                                                             {new Date(item.updated_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                                                         </span>
                                                     </div>

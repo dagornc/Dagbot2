@@ -13,6 +13,9 @@ export const SpectatorMode: React.FC<SpectatorModeProps> = ({ onNextTurn, disabl
     const [isPlaying, setIsPlaying] = useState(false);
     const [interval, setIntervalValue] = useState(10);
     const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+    // Track disabled via ref so the interval closure always sees the latest value
+    const disabledRef = useRef(disabled);
+    useEffect(() => { disabledRef.current = disabled; }, [disabled]);
 
     const stop = useCallback(() => {
         if (timerRef.current) {
@@ -25,22 +28,16 @@ export const SpectatorMode: React.FC<SpectatorModeProps> = ({ onNextTurn, disabl
     const play = useCallback(() => {
         stop();
         setIsPlaying(true);
-        // Fire immediately then repeat
-        onNextTurn();
+        // Fire immediately (only if not already thinking)
+        if (!disabledRef.current) onNextTurn();
         timerRef.current = setInterval(() => {
-            onNextTurn();
+            // Skip if a step is already in progress to avoid piling up requests
+            if (!disabledRef.current) onNextTurn();
         }, interval * 1000);
     }, [interval, onNextTurn, stop]);
 
     // Cleanup on unmount
     useEffect(() => () => stop(), [stop]);
-
-    // Stop when disabled changes (e.g. thinking)
-    useEffect(() => {
-        if (disabled && isPlaying) {
-            // Don't stop, just skip — the interval will re-fire
-        }
-    }, [disabled, isPlaying]);
 
     return (
         <div className="bg-background/40 backdrop-blur-2xl border border-white/10 rounded-3xl p-5 flex flex-col gap-4 shadow-lg animate-in fade-in slide-in-from-right-4 duration-500">
@@ -53,7 +50,7 @@ export const SpectatorMode: React.FC<SpectatorModeProps> = ({ onNextTurn, disabl
 
             <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                    <label className="text-[10px] uppercase tracking-widest font-bold opacity-60">
+                    <label className="text-xs uppercase tracking-widest font-bold opacity-60">
                         {t('spectator_interval')}
                     </label>
                     <span className="text-xs font-mono font-bold text-primary">{interval}s</span>
@@ -96,7 +93,7 @@ export const SpectatorMode: React.FC<SpectatorModeProps> = ({ onNextTurn, disabl
                 {isPlaying && (
                     <div className="flex items-center gap-2 px-3 py-1 bg-green-500/10 rounded-full border border-green-500/20">
                         <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-[ping_1.5s_ease-in-out_infinite]" />
-                        <span className="text-[10px] uppercase tracking-widest font-bold text-green-500">LIVE</span>
+                        <span className="text-xs uppercase tracking-widest font-bold text-green-500">LIVE</span>
                     </div>
                 )}
             </div>

@@ -18,33 +18,32 @@ interface Persona {
     avatar_url: string;
 }
 
-import { Download, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 interface ArenaLayoutProps {
     messages: Message[];
     personas: Persona[];
     isThinking?: boolean;
-    onExport?: () => void;
 }
 
-export const ArenaLayout: React.FC<ArenaLayoutProps> = ({ messages, personas, isThinking, onExport }) => {
+/** Fallback to initials if image fails */
+const AvatarImg: React.FC<{ src: string; name: string; className?: string }> = ({ src, name, className }) => {
+    const [failed, setFailed] = useState(false);
+    if (failed || !src) {
+        return (
+            <div className={cn('flex items-center justify-center bg-primary/20 text-primary font-bold text-xs', className)}>
+                {name.slice(0, 2).toUpperCase()}
+            </div>
+        );
+    }
+    return <img src={src} alt={name} title={name} className={className} onError={() => setFailed(true)} />;
+};
+
+export const ArenaLayout: React.FC<ArenaLayoutProps> = ({ messages, personas, isThinking }) => {
     const { t } = useTranslation();
     const scrollRef = useAutoScroll<HTMLDivElement>([messages.length, messages[messages.length - 1]?.content]);
-
-    /** Fallback to initials if image fails */
-    const AvatarImg: React.FC<{ src: string; name: string; className?: string }> = ({ src, name, className }) => {
-        const [failed, setFailed] = useState(false);
-        if (failed || !src) {
-            return (
-                <div className={cn('flex items-center justify-center bg-primary/20 text-primary font-bold text-xs', className)}>
-                    {name.slice(0, 2).toUpperCase()}
-                </div>
-            );
-        }
-        return <img src={src} alt={name} title={name} className={className} onError={() => setFailed(true)} />;
-    };
     return (
-        <div className="flex flex-col h-[75vh] glass-card shadow-[0_15px_50px_-10px_rgba(0,0,0,0.5)] overflow-hidden animate-in zoom-in-95 duration-500 relative ring-1 ring-white/5">
+        <div className="flex flex-col h-full glass-card shadow-[0_15px_50px_-10px_rgba(0,0,0,0.5)] overflow-hidden animate-in zoom-in-95 duration-500 relative ring-1 ring-white/5">
             {/* Top Bar */}
             <div className="p-4 border-b border-white/5 bg-background/40 backdrop-blur-2xl flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-6">
@@ -60,16 +59,6 @@ export const ArenaLayout: React.FC<ArenaLayoutProps> = ({ messages, personas, is
                             </div>
                         ))}
                     </div>
-                    {onExport && (
-                        <button
-                            onClick={onExport}
-                            className="p-1 px-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors flex items-center gap-2 shadow-sm border border-primary/20"
-                            title={t('export_md')}
-                        >
-                            <Download size={14} />
-                            <span className="text-[10px] font-bold uppercase tracking-wider">{t('export')}</span>
-                        </button>
-                    )}
                 </div>
                 <div className="flex items-center gap-2">
                     <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
@@ -106,7 +95,7 @@ export const ArenaLayout: React.FC<ArenaLayoutProps> = ({ messages, personas, is
                             >
                                 {!isUser && persona && (
                                     <div className="flex items-center gap-2 mb-1.5">
-                                        <span className="font-bold text-[10px] uppercase tracking-wider text-primary">{persona.name}</span>
+                                        <span className="font-bold text-xs uppercase tracking-wider text-primary">{persona.name}</span>
                                     </div>
                                 )}
                                 <div className="text-foreground/90">{msg.content}</div>

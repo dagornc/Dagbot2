@@ -85,3 +85,21 @@ class StatusResponse(BaseModel):
     id: Optional[str] = None
     title: Optional[str] = None
 
+class StatsResponse(BaseModel):
+    total_debates: int
+    total_messages: int
+    active_personas: int
+
+class ModelDefinition(BaseModel):
+    id: str
+    name: Optional[str] = None
+    provider: str
+    context_length: int = 8192
+    is_free: bool = False
+
+class DiscussionSummary(BaseModel):
+    id: str
+    title: str
+    created_at: datetime
+    updated_at: datetime
+    is_active: bool

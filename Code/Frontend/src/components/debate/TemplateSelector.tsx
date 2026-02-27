@@ -40,7 +40,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({ templates, o
                                 <div className="h-10 w-10 rounded-2xl bg-white/5 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300">
                                     {tpl.icon}
                                 </div>
-                                <span className="text-[10px] uppercase tracking-wider font-bold text-primary/80 bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">
+                                <span className="text-xs uppercase tracking-wider font-bold text-primary/80 bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">
                                     {tpl.category}
                                 </span>
                             </div>
@@ -51,7 +51,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({ templates, o
                                 </p>
                             </div>
                             <div className="flex items-center justify-between mt-4 pt-3 border-t border-white/5">
-                                <span className="text-[10px] uppercase font-bold opacity-40">
+                                <span className="text-xs uppercase font-bold opacity-40">
                                     {tpl.persona_ids.length} personas
                                 </span>
                                 <ChevronRight size={14} className="opacity-40 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-primary" />

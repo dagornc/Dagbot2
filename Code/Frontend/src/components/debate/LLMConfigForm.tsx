@@ -108,7 +108,7 @@ export const LLMConfigForm: React.FC<LLMConfigFormProps> = ({ config, onChange }
         <div className="p-4 glass-card bg-muted/10 space-y-4 animate-in fade-in duration-300 border-white/5">
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label className="text-[10px] font-bold uppercase tracking-widest opacity-60">{t('provider')}</label>
+                    <label className="text-xs font-bold uppercase tracking-widest opacity-60">{t('provider')}</label>
                     <select
                         value={config.provider}
                         disabled={isAuto}
@@ -132,7 +132,7 @@ export const LLMConfigForm: React.FC<LLMConfigFormProps> = ({ config, onChange }
                 </div>
 
                 <div className="space-y-1.5">
-                    <label className="text-[10px] font-bold uppercase tracking-widest opacity-60">{t('model')}</label>
+                    <label className="text-xs font-bold uppercase tracking-widest opacity-60">{t('model')}</label>
                     <select
                         value={config.model_name}
                         disabled={isAuto || loading}
@@ -154,7 +154,7 @@ export const LLMConfigForm: React.FC<LLMConfigFormProps> = ({ config, onChange }
 
             {(config.provider === 'OLLAMA' || config.provider === 'VLLM') && (
                 <div className="space-y-1.5 animate-in fade-in duration-300">
-                    <label className="text-[10px] font-bold uppercase tracking-widest opacity-60">{t('base_url_label')}</label>
+                    <label className="text-xs font-bold uppercase tracking-widest opacity-60">{t('base_url_label')}</label>
                     <input
                         type="text"
                         placeholder={t('base_url_placeholder')}
@@ -296,7 +296,7 @@ export const LLMConfigForm: React.FC<LLMConfigFormProps> = ({ config, onChange }
 
             <div className="space-y-1.5">
                 <div className="flex justify-between items-center">
-                    <label className="text-[10px] font-bold uppercase tracking-widest opacity-60">{t('temperature')} ({config.temperature})</label>
+                    <label className="text-xs font-bold uppercase tracking-widest opacity-60">{t('temperature')} ({config.temperature})</label>
                 </div>
                 <input
                     type="range"

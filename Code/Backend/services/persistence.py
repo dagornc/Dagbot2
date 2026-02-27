@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import desc
 import json
 from datetime import datetime
-from typing import Optional, Any
+from typing import Optional
 import models as schemas
 import models_db as db_models
 
@@ -146,7 +146,7 @@ class PersistenceService:
         ]
 
     def list_persona_templates(self) -> list[schemas.Persona]:
-        db_personas = self.db.query(db_models.PersonaRecord).filter(db_models.PersonaRecord.is_template == True).all()
+        db_personas = self.db.query(db_models.PersonaRecord).filter(db_models.PersonaRecord.is_template.is_(True)).all()
         return [self._db_to_persona(p) for p in db_personas]
 
     def save_persona_template(self, persona: schemas.Persona) -> db_models.PersonaRecord:
@@ -156,7 +156,7 @@ class PersistenceService:
         return db_p
 
     def delete_persona_template(self, persona_id: str) -> None:
-        db_p = self.db.query(db_models.PersonaRecord).filter(db_models.PersonaRecord.id == persona_id, db_models.PersonaRecord.is_template == True).first()
+        db_p = self.db.query(db_models.PersonaRecord).filter(db_models.PersonaRecord.id == persona_id, db_models.PersonaRecord.is_template.is_(True)).first()
         if db_p:
             self.db.delete(db_p)
             self.db.commit()

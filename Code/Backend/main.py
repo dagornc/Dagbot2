@@ -22,7 +22,7 @@ import shutil
 from models import (
     Discussion, Persona, ChatMessage, LLMConfig,
     StartDiscussionRequest, RenameRequest, StepRequest,
-    InterveneRequest, StatusResponse,
+    InterveneRequest, StatusResponse, StatsResponse, ModelDefinition, DiscussionSummary
 )
 from services.llm_pool import llm_pool
 from services.debate.orchestrator import ArenaOrchestrator
@@ -195,7 +195,7 @@ async def start_discussion(body: StartDiscussionRequest) -> Discussion:
 
 
 @app.get(PREFIX + "/discussions")
-async def list_discussions() -> list[dict[str, Any]]:
+async def list_discussions() -> list[DiscussionSummary]:
     with SessionLocal() as db:
         return PersistenceService(db).list_discussions()
 
@@ -369,7 +369,7 @@ TEMPLATES_PATH = BASE_DIR / "Config" / "debate_templates.json"
 
 
 @app.get(PREFIX + "/debate-templates")
-async def get_debate_templates() -> list[dict[str, Any]]:
+async def get_debate_templates() -> list[dict]:
     """Return pre-built debate templates."""
     if not TEMPLATES_PATH.exists():
         return []
@@ -381,7 +381,7 @@ async def get_debate_templates() -> list[dict[str, Any]]:
 
 
 @app.get(PREFIX + "/personas/templates")
-async def get_persona_templates() -> list[dict[str, Any]]:
+async def get_persona_templates() -> list[Persona]:
     with open(PERSONAS_PATH, "r") as f:
         templates = json.load(f)
     with SessionLocal() as db:
@@ -424,68 +424,58 @@ async def upload_persona_avatar(file: UploadFile = File(...)):
     return {"url": f"/avatars/{filename}"}
 
 
+@app.get(PREFIX + "/stats")
+async def get_stats() -> StatsResponse:
+    """Return real platform statistics."""
+    with SessionLocal() as db:
+        persistence = PersistenceService(db)
+        discussions = persistence.list_discussions()
+        total_debates = len(discussions)
+        
+        persona_templates = await get_persona_templates()
+        total_personas = len(persona_templates)
+        
+        # Calculate total messages
+        total_messages = 0
+        for d_summary in discussions:
+            d = persistence.get_discussion(d_summary["id"])
+            if d:
+                total_messages += len(d.messages)
+        
+    return {
+        "total_debates": total_debates,
+        "total_messages": total_messages,
+        "active_personas": total_personas,
+    }
+
+
 # ── Models ───────────────────────────────────────────────────────────────
 
 
 @app.get(PREFIX + "/models")
-async def get_models() -> list[dict[str, Any]]:
-    """Fetch models from OpenRouter (cached for 1h) and append NVIDIA models."""
-    current_time = time.time()
-    if MODELS_CACHE["data"] and (current_time - MODELS_CACHE["last_updated"] < CACHE_TTL):
-        return MODELS_CACHE["data"]
+async def get_models() -> list[ModelDefinition]:
+    """Fetch available models dynamically from all configured strategies."""
+    from services.llm_strategies import LLMFactory
 
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get("https://openrouter.ai/api/v1/models")
-            if response.status_code != 200:
-                raise HTTPException(
-                    status_code=response.status_code,
-                    detail=f"OpenRouter returned {response.status_code}",
-                )
-            data = response.json().get("data", [])
-            formatted = [
-                {
-                    "id": m.get("id"),
-                    "name": m.get("name"),
-                    "is_free": (
-                        m.get("pricing", {}).get("prompt") == "0"
-                        and m.get("pricing", {}).get("completion") == "0"
-                    ),
-                    "context_length": m.get("context_length"),
-                }
-                for m in data
-            ]
+    providers = ["OPENROUTER", "NVIDIA", "OLLAMA", "VLLM", "OPENAI"]
+    all_models = []
+    
+    for provider in providers:
+        strategy = LLMFactory.get_strategy(provider)
+        try:
+            models = strategy.get_available_models()
+            for m in models:
+                if "provider" not in m:
+                    m["provider"] = provider
+                if "context_length" not in m:
+                    m["context_length"] = 8192
+                if "is_free" not in m:
+                    m["is_free"] = False
+            all_models.extend(models)
+        except Exception as e:
+            logger.warning("Could not load models for %s: %s", provider, e)
             
-            # Append static NVIDIA model
-            formatted.append({
-                "id": "z-ai/glm5",
-                "name": "NVIDIA GLM-5",
-                "is_free": False,
-                "context_length": 16384,
-            })
-            
-            # Append placeholder Ollama models
-            for ollama_m in ["llama3", "mistral", "phi3"]:
-                formatted.append({
-                    "id": f"ollama/{ollama_m}",
-                    "name": f"Ollama {ollama_m.capitalize()}",
-                    "is_free": True,
-                    "context_length": 8192,
-                })
-                
-            # Append placeholder vLLM model
-            formatted.append({
-                "id": "vllm/meta-llama/Llama-2-7b-chat-hf",
-                "name": "vLLM Llama-2-7b",
-                "is_free": True,
-                "context_length": 4096,
-            })
-            
-            MODELS_CACHE["data"] = formatted
-            MODELS_CACHE["last_updated"] = current_time
-            return formatted
-    except httpx.HTTPError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return all_models
 
 
 # ── Entrypoint ───────────────────────────────────────────────────────────

@@ -1,6 +1,7 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
-import { Check, Trash2, PlusCircle } from 'lucide-react';
+import { Check, Trash2, PlusCircle, Pencil } from 'lucide-react';
 
 export interface PersonaTemplate {
     id: string;
@@ -22,6 +23,7 @@ interface PersonaSelectorProps {
 }
 
 export const PersonaSelector: React.FC<PersonaSelectorProps> = ({ templates, selectedIds, onToggle, onDelete, onCreateNew, onEdit }) => {
+    const { t } = useTranslation();
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {onCreateNew && (
@@ -32,7 +34,7 @@ export const PersonaSelector: React.FC<PersonaSelectorProps> = ({ templates, sel
                     <div className="h-12 w-12 rounded-full border border-white/10 bg-background/40 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300">
                         <PlusCircle size={24} className="text-primary/70 group-hover:text-primary transition-colors" />
                     </div>
-                    <span className="font-bold text-sm text-muted-foreground group-hover:text-primary transition-colors tracking-tight">Créer un Persona</span>
+                    <span className="font-bold text-sm text-muted-foreground group-hover:text-primary transition-colors tracking-tight">{t('create_persona')}</span>
                 </div>
             )}
             {templates.map((template) => {
@@ -82,8 +84,8 @@ export const PersonaSelector: React.FC<PersonaSelectorProps> = ({ templates, sel
                                     e.stopPropagation();
                                     onDelete(template.id, template.name);
                                 }}
-                                className="absolute top-2 right-2 p-1.5 rounded-full bg-destructive/10 text-destructive opacity-0 group-hover:opacity-100 transition-all hover:bg-destructive hover:text-destructive-foreground z-10"
-                                title="Supprimer le persona"
+                            className="absolute top-2 right-2 p-1.5 rounded-full bg-destructive/10 text-destructive opacity-0 group-hover:opacity-100 transition-all hover:bg-destructive hover:text-destructive-foreground z-10"
+                                title={t('delete_persona_title')}
                             >
                                 <Trash2 size={14} />
                             </button>
@@ -94,10 +96,10 @@ export const PersonaSelector: React.FC<PersonaSelectorProps> = ({ templates, sel
                                     e.stopPropagation();
                                     onEdit(template);
                                 }}
-                                className="absolute top-2 left-2 p-1.5 rounded-full bg-primary/10 text-primary opacity-0 group-hover:opacity-100 transition-all hover:bg-primary hover:text-primary-foreground z-10"
-                                title="Modifier le persona"
+                            className="absolute top-2 left-2 p-1.5 rounded-full bg-primary/10 text-primary opacity-0 group-hover:opacity-100 transition-all hover:bg-primary hover:text-primary-foreground z-10"
+                                title={t('edit_persona_title')}
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-pencil"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+                                <Pencil size={14} />
                             </button>
                         )}
                     </div>
